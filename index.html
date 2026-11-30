@@ -1166,12 +1166,16 @@ footer.site { background:#f9fafb; border:0; border-radius:28px; padding:40px; ma
       <h2>확실한 질문은 DB가 바로 답하고, 나머지만 검색합니다</h2>
       </div>
       <div class="sec-body">
-      <p>에러코드나 "이 모델에 그 기능이 있나요?"처럼 답이 정해진 질문까지 검색에 맡기면 틀릴 수 있습니다. 설명서 한 권이 여러 모델을 같이 다뤄서, 내 모델에 없는 기능도 있다고 답할 수 있기 때문입니다. 그래서 AI가 질문을 한 번 읽어 종류를 나누고, 답이 정해진 질문은 검색 없이 DB에서 바로 꺼내도록 흐름과 DB를 설계했습니다.</p>
+      <p>에러코드나 "이 모델에 그 기능이 있나요?"처럼 답이 정해진 질문까지 검색에 맡기면 틀릴 수 있습니다. 설명서 한 권이 여러 모델을 같이 다뤄서, 내 모델에 없는 기능도 있다고 답할 수 있기 때문입니다. 그래서 AI가 질문을 한 번 읽어 종류를 나누고, 답이 정해진 질문은 검색 없이 DB에서 바로 꺼내도록 흐름과 DB를 설계했습니다.</p>      <div class="plthumbs">
+        <a href="https://www.figma.com/design/wBDis5314lBKKFsqF4G3NX/%EA%B0%80%EC%A0%84%EC%A0%9C%ED%92%88-RAG-%EA%B8%B0%ED%9A%8D?node-id=11-790" target="_blank" rel="noopener"><span class="ph"><img src="media/ga-system.png" alt="시스템 구성" loading="lazy"></span><b>시스템 구성</b><span class="cap">화면에서 답변까지 무엇이 어디서 일하는지 (내 담당 · 처음 버전)</span></a>
+        <a href="https://www.figma.com/design/wBDis5314lBKKFsqF4G3NX/%EA%B0%80%EC%A0%84%EC%A0%9C%ED%92%88-RAG-%EA%B8%B0%ED%9A%8D?node-id=11-790" target="_blank" rel="noopener"><span class="ph"><img src="media/ga-flow.png" alt="전체 흐름" loading="lazy"></span><b>전체 흐름</b><span class="cap">질문 분류 → DB 조회 또는 검색 · 리랭킹 → 답변 생성 · 근거 표시</span></a>
+        <a href="https://www.figma.com/design/wBDis5314lBKKFsqF4G3NX/%EA%B0%80%EC%A0%84%EC%A0%9C%ED%92%88-RAG-%EA%B8%B0%ED%9A%8D?node-id=11-790" target="_blank" rel="noopener"><span class="ph"><img src="media/ga-classify.png" alt="질문 분류 세부 흐름 (내 담당)" loading="lazy"></span><b>질문 분류 세부 흐름 (내 담당)</b><span class="cap">다른 가전 · 에러코드 · 없는 기능 순서로 확인하고 먼저 '예'가 나오는 쪽으로</span></a>
+        <a href="https://www.figma.com/design/wBDis5314lBKKFsqF4G3NX/%EA%B0%80%EC%A0%84%EC%A0%9C%ED%92%88-RAG-%EA%B8%B0%ED%9A%8D?node-id=11-790" target="_blank" rel="noopener"><span class="ph"><img src="media/ga-db-error.png" alt="에러코드 DB" loading="lazy"></span><b>에러코드 DB</b><span class="cap">코드 목록과 에러 설명 표, 표기를 통일해 정확히 찾기</span></a>
+        <a href="https://www.figma.com/design/wBDis5314lBKKFsqF4G3NX/%EA%B0%80%EC%A0%84%EC%A0%9C%ED%92%88-RAG-%EA%B8%B0%ED%9A%8D?node-id=11-790" target="_blank" rel="noopener"><span class="ph"><img src="media/ga-db-feature.png" alt="모델별 기능 표 DB" loading="lazy"></span><b>모델별 기능 표 DB</b><span class="cap">모델에 없는 기능은 검색 없이 '없음'으로 확정</span></a>
+        <a href="https://www.figma.com/design/wBDis5314lBKKFsqF4G3NX/%EA%B0%80%EC%A0%84%EC%A0%9C%ED%92%88-RAG-%EA%B8%B0%ED%9A%8D?node-id=11-790" target="_blank" rel="noopener"><span class="ph"><img src="media/ga-db-manual.png" alt="모델 ↔ 설명서 매핑 DB" loading="lazy"></span><b>모델 ↔ 설명서 매핑 DB</b><span class="cap">고른 가전의 설명서만 검색 범위로 묶기</span></a>
       </div>
-      <figure class="flowfig">
-        <img src="media/chatbot-flow.svg" alt="질문 처리 흐름도. 질문이 들어오면 AI가 한 번 질문을 읽고, ① 고른 가전과 다른 종류의 가전 질문이면 검색 없이 안내 후 끝, ② 에러코드가 있으면 에러코드 DB, ③ 모델에 없는 기능이면 기능 표 결과로 바로 답변 생성으로 간다. 그 외 질문은 벡터 검색 40개와 리랭킹 5개를 거치고, 위험한 상황 질문이면 답변 앞에 안전 경고를 붙인다. 답변 AI가 근거에서 답을 못 찾으면 찾지 못했다고 답하고, 찾으면 쪽 번호와 그림을 표시한다." loading="lazy">
-        <figcaption>질문 처리 흐름 · 파란 "내 담당" 표시가 제가 설계한 부분입니다</figcaption>
-      </figure>
+      <a class="plcta" href="https://www.figma.com/design/wBDis5314lBKKFsqF4G3NX/%EA%B0%80%EC%A0%84%EC%A0%9C%ED%92%88-RAG-%EA%B8%B0%ED%9A%8D?node-id=11-790" target="_blank" rel="noopener">Figma에서 로직 설계 전체 보기 <span aria-hidden="true">↗</span></a>
+      </div>
       <div class="flowtail">
       <div class="cards">
         <div><h3>에러코드 143개</h3><p>"CH05 떠요"처럼 코드를 물으면 정규식으로 코드를 뽑아 DB에서 원인과 조치를 바로 찾습니다. 찾는 단계에서는 AI를 쓰지 않습니다.</p></div>
