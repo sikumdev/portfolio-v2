@@ -62,6 +62,10 @@ h1, h2, h3 { text-wrap: balance; font-weight: 600; margin: 0; }
 .thumb.fit { padding: 0 7%; align-items: center; }
 .thumb.fit .shot { flex: 1; border: 1px solid var(--t-sand-l); border-radius: 12px; box-shadow: 0 6px 18px rgba(143, 95, 73, .12); }
 .thumb.fit .shot img { height: auto; display: block; }
+.thumb.stack { padding: 0; position: relative; display: block; }
+.thumb.stack img { position: absolute; width: 64%; height: auto; border-radius: 14px; border: 1px solid var(--t-sand-l); }
+.thumb.stack .back { top: 7%; left: 23%; box-shadow: 0 6px 18px rgba(143, 95, 73, .08); }
+.thumb.stack .front { top: 31%; left: 13%; box-shadow: 0 -6px 22px rgba(143, 95, 73, .16); }
 .phones { flex: 1; display: flex; gap: 4%; justify-content: center; min-width: 0; }
 .phones img { width: 30%; height: auto; align-self: flex-start; border-radius: 14px 14px 0 0; border: 1px solid var(--t-green-l); border-bottom: 0; }
 .screen { flex: 1; background: var(--surface); border-radius: 12px 12px 0 0; border: 1px solid var(--t-sand-l); border-bottom: 0; padding: 20px; display: flex; flex-direction: column; gap: 11px; font-size: 12.5px; color: var(--body); min-width: 0; }
@@ -678,8 +682,8 @@ footer.site { background:#f9fafb; border:0; border-radius:28px; padding:40px; ma
     </div>
     <div class="item">
       <a class="card" href="#sunscreen">
-        <div class="thumb sand fit"><div class="shot"><img src="media/sun-card.jpg" alt="선크림 추천 챗봇 시연 화면: 건성·웜톤 사용자에게 선크림을 추천하고 제품별 리뷰 언급 수·긍정률을 보여주는 화면"></div></div>
-        <div class="cap"><b>리뷰 6,000건을 근거로 보여주는 선크림 추천<small>RAG · LangGraph · 개인</small></b><span>올리브영 리뷰 · 2026</span></div>
+        <div class="thumb sand stack"><img class="back" src="media/sun-card-back.jpg" alt="비교 화면: ‘닥터지랑 구달 보습이랑 번들거림 비교해줘’에 ‘닥터지 · 구달이 각각 1개 기준에서 앞서요’ 판정"><img class="front" src="media/sun-card-front.jpg" alt="요약 화면: ‘닥터지 백탁 어때?’에 백탁 없음 칭찬 65% · 불만 35%와 판정 문장"></div>
+        <div class="cap"><b>AI는 판별하고, 숫자와 판정은 코드가 정하는 선크림 리뷰 챗봇<small>RAG · LangGraph · 개인</small></b><span>올리브영 리뷰 · 2026</span></div>
       </a>
       <div class="links"><a class="lk primary" href="#sunscreen">상세 보기 →</a><a class="lk" href="https://github.com/sikumdev/oliveyoung-review-insight-rag" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
@@ -770,7 +774,7 @@ footer.site { background:#f9fafb; border:0; border-radius:28px; padding:40px; ma
     <div><b>김시연</b><p>IT 서비스 운영 · 업무 자동화 · AI 에이전트</p></div>
     <div><h3>Work</h3><ul><li><a href="#work-root">전자서명 오류 원인 추적</a></li><li><a href="#work-data">문의 4,500건 분석</a></li><li><a href="#work-aitool">AI 툴 운영 체계</a></li></ul></div>
     <div><h3>Automation</h3><ul><li><a href="#sqlagent">SQL 리포트 에이전트</a></li><li><a href="#news">뉴스 요약 리포트</a></li><li><a href="#weather">캘린더 에이전트</a></li><li><a href="#playbook">자동화 판단 기준</a></li></ul></div>
-    <div><h3>Projects</h3><ul><li><a href="#chatbot">찾아드림</a></li><li><a href="#sunscreen">선크림 추천 RAG</a></li><li><a href="#meetup">우리 어디서 봐?</a></li><li><a href="#qrcheck">QR캡처체리</a></li></ul></div>
+    <div><h3>Projects</h3><ul><li><a href="#chatbot">찾아드림</a></li><li><a href="#sunscreen">선크림 리뷰 RAG</a></li><li><a href="#meetup">우리 어디서 봐?</a></li><li><a href="#qrcheck">QR캡처체리</a></li></ul></div>
     <div><h3>Contact</h3><ul><li>moonjungkim99@gmail.com</li></ul></div>
   </footer>
 </div>
@@ -1248,187 +1252,194 @@ footer.site { background:#f9fafb; border:0; border-radius:28px; padding:40px; ma
       </ol>
     </section>
   </div>
-  <div class="wrap"><div class="casefoot"><span></span><a href="#sunscreen">다음 · 선크림 추천 RAG →</a></div></div>
+  <div class="wrap"><div class="casefoot"><span></span><a href="#sunscreen">다음 · 선크림 리뷰 RAG →</a></div></div>
 </article>
 
 <!-- ========== CASE: 선크림 ========== -->
 <article id="v-sunscreen" data-view hidden>
+  <style>
+    /* 선크림 case only: 산출물 5칸 · 화면 3장 · 그림 섹션 */
+    @media (min-width: 761px) { #v-sunscreen .facts { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    #v-sunscreen .gallery.sun3 { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+    @media (max-width: 760px) { #v-sunscreen .gallery.sun3 { grid-template-columns: minmax(0, 1fr); } }
+    #c2-ds .sec-head, #c2-dt .sec-head { position: static; }
+    #c2-ts2 p.label::before, #c2-ts3 p.label::before { counter-increment: none; } /* 문제 해결 3건은 같은 번호 */
+  </style>
   <div class="casenav wrap"><nav class="pills" aria-label="목차">
     <a href="#">← Projects</a>
-    <button class="on" type="button" data-jump="c2-pb">문제</button><button type="button" data-jump="c2-ft">기능</button><button type="button" data-jump="c2-sc">화면</button><button type="button" data-jump="c2-dt">데이터</button><button type="button" data-jump="c2-rk">추천 로직</button><button type="button" data-jump="c2-ts">문제 해결</button><button type="button" data-jump="c2-pl">예외 정책</button><a class="navlk" href="https://github.com/sikumdev/oliveyoung-review-insight-rag" target="_blank" rel="noopener">GitHub ↗</a>
+    <button class="on" type="button" data-jump="c2-pb">문제</button><button type="button" data-jump="c2-dc">판단</button><button type="button" data-jump="c2-ft">해결</button><button type="button" data-jump="c2-pl">기획</button><button type="button" data-jump="c2-sc">화면</button><button type="button" data-jump="c2-ds">설계</button><button type="button" data-jump="c2-dt">데이터</button><button type="button" data-jump="c2-rs">결과</button><button type="button" data-jump="c2-sm">정리</button><a class="navlk" href="https://github.com/sikumdev/oliveyoung-review-insight-rag" target="_blank" rel="noopener">GitHub ↗</a>
   </nav></div>
   <div class="wrap">
     <header class="casehead">
-      <p class="eyebrow">올리브영 리뷰 기반 추천 · 개인 프로젝트 · PoC · 2026</p>
-      <h1>리뷰 6,000건을 근거로 보여주는 선크림 추천</h1>
-      <p class="lede">"선크림이 수백 개인데, 리뷰를 다 읽지 않고 어떻게 내 피부에 맞는 걸 고를까?" 실구매 리뷰를 기준별로 수치화해, 추천과 함께 근거를 보여주는 챗봇을 만들었습니다.</p>
+      <p class="eyebrow">올리브영 리뷰 기반 요약 · 비교 · 개인 프로젝트 · PoC · 2026</p>
+      <h1>AI는 판별하고, 숫자와 판정은 코드가 정하는 선크림 리뷰 챗봇</h1>
+      <p class="lede">올리브영 선크림 30개의 실구매 리뷰 5,999건을 기준별로 세어, 한 제품을 요약하거나 두 제품을 비교하고 숫자와 근거 리뷰를 함께 보여 주는 챗봇입니다.</p>
     </header>
     <figure class="stage sand" style="margin-inline:0">
-      <video src="media/sun-hero.mp4" poster="media/sun-hero.jpg" autoplay muted loop playsinline controls aria-label="‘촉촉한 거 추천해줘’에 피부타입을 되묻고, ‘건성이고 웜톤이에요’라는 답을 받아 리뷰 근거와 함께 추천하는 시연 영상"></video>
-      <figcaption>시연 · 피부타입을 모르면 먼저 되묻고, 답을 받으면 멈춘 곳부터 이어서 리뷰 근거와 함께 추천합니다. LangGraph Studio에서 실제로 실행한 화면을 녹화했습니다. 질문은 스크립트로 한 글자씩 자동 타이핑했고, 답변을 기다리는 구간만 빠르게 재생합니다.</figcaption>
+      <video src="media/sun-hero.mp4" poster="media/sun-hero.jpg" autoplay muted loop playsinline controls aria-label="시연 영상 · 에이전트 모드에서 한 제품 요약과 기준을 골라 두 제품 비교"></video>
+      <figcaption>시연 영상 · 에이전트 모드 · 한 제품 요약 → 기준을 골라 두 제품 비교</figcaption>
     </figure>
     <dl class="facts">
       <div><dt>역할</dt><dd><span class="chip">기획</span><span class="chip">데이터 가공</span><span class="chip">구현</span><span class="chip">품질 검증</span></dd></div>
-      <div><dt>기간</dt><dd><span class="chip">2026.03 구현</span><span class="chip">2026.11 로직 재검토 · 에이전트 구조 추가</span></dd></div>
-      <div><dt>팀</dt><dd><span class="chip">개인 · 전체 코드 직접 작성</span><span class="chip">PoC · LangGraph Studio 실행</span></dd></div>
+      <div><dt>기간</dt><dd><span class="chip">2026.03 구현</span><span class="chip">2026.11 재설계: 추천 제거 · 요약/비교 · 에이전트</span></dd></div>
+      <div><dt>팀</dt><dd><span class="chip">개인</span></dd></div>
       <div><dt>데이터</dt><dd><span class="chip">선크림 30개</span><span class="chip">리뷰 5,999건</span></dd></div>
+      <div><dt>산출물</dt><dd><button type="button" class="chip chip-jump" data-jump="c2-pl">요구사항 정의서</button><button type="button" class="chip chip-jump" data-jump="c2-pl">화면설계서</button></dd></div>
     </dl>
 
     <section class="sec" id="c2-pb">
       <div class="sec-head">
       <p class="label">문제</p>
-      <h2>리뷰가 너무 많아 판단 근거가 되지 못합니다</h2>
+      <h2>리뷰는 많은데, 내가 궁금한 기준의 답은 없습니다</h2>
       </div>
       <div class="sec-body">
-      <p>인기 제품은 리뷰가 수만 건입니다. 평점만으로는 "지성인데 끈적이지 않는지" 같은 내 기준을 알 수 없습니다. 리뷰 1,000건 이상인 선크림 30개를 골라, 피부타입별로 균등하게 샘플링했습니다. 제품당 최대 250건(최대 7,500건)을 모으고 중복을 빼니 5,999건이 남았습니다.</p>      </div>
+      <p>"닥터지 백탁 있어?" 사용자가 궁금한 건 이 한 가지인데, 답을 얻으려면 리뷰를 한참 읽고 칭찬과 불만을 직접 세어야 합니다.</p>
+      <div class="cards">
+        <div><h3>시간</h3><p>인기 제품은 리뷰가 수만 건입니다</p></div>
+        <div><h3>평점의 한계</h3><p>4.8이 내 기준(백탁)을 말해 주지 않습니다</p></div>
+        <div><h3>한쪽만 보임</h3><p>칭찬 리뷰만 눈에 띕니다</p></div>
+        <div><h3>비교</h3><p>두 제품을 같은 기준으로 견주기 어렵습니다</p></div>
+      </div>      </div>
+    </section>
+
+    <section class="sec" id="c2-dc">
+      <div class="sec-head">
+      <p class="label">판단</p>
+      <h2>기준별 숫자와 근거 리뷰를 함께 주려면 직접 세야 합니다</h2>
+      </div>
+      <div class="sec-body">
+      <p>올리브영 리뷰 탭은 정해진 기준만 보여 주고, 범용 AI는 숫자를 지어낼 수 있습니다. 세 방식을 같은 기준으로 비교했습니다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th scope="col">기준</th><th scope="col">올리브영 상품 리뷰 탭</th><th scope="col">범용 AI</th><th scope="col" class="hl">이 챗봇</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">내가 묻는 기준(백탁 등)의 숫자</th><td>피부타입 · 발림성 · 자극도 3가지만</td><td>지어낼 수 있음</td><td class="hl">가능 (7개 미리 + 그 밖은 물을 때 셈)</td></tr>
+          <tr><th scope="row">칭찬 · 불만 근거 리뷰</th><td>리뷰 목록은 있으나 기준별로 안 나뉨</td><td>보장 어려움</td><td class="hl">가능</td></tr>
+          <tr><th scope="row">두 제품 기준별 판정</th><td>없음</td><td>보장 어려움</td><td class="hl">가능 (리뷰 수까지 감안)</td></tr>
+          <tr><th scope="row">숫자 출처</th><td>공식 통계</td><td>확인 불가</td><td class="hl">코드가 DB로 계산</td></tr>
+        </tbody>
+      </table></div>      </div>
     </section>
 
     <section class="sec" id="c2-ft">
       <div class="sec-head">
-      <p class="label">주요 기능</p>
-      <h2>모르면 먼저 묻고, 수치는 지어내지 않습니다</h2>
+      <p class="label">해결</p>
+      <h2>문제 네 가지를 하나씩 풀었습니다</h2>
       </div>
       <div class="sec-body">
       <div class="cards">
-        <div><h3>꼭 필요할 때만 되묻기</h3><p>추천인데 피부타입이 없을 때, 비교인데 제품이 1개뿐일 때, 제품 이름이 여러 제품에 걸릴 때만 묻습니다. 같은 질문은 한 번만 하고, 대답을 받으면 멈춘 지점부터 이어갑니다. "모름"이라고 답하면 전체 사용자 기준으로 답하고 그렇게 밝힙니다.</p></div>
-        <div><h3>DB 수치를 그대로 노출</h3><p>"언급 40건 · 긍정률 90%" 같은 수치는 LLM이 쓰지 않습니다. 순위 · 비교표 · 숫자는 코드가 집계 데이터로 만들고, LLM은 제품 설명과 마무리 문장만 씁니다. 35문항을 3번씩 돌려 답변에 나온 숫자 1,992개(워크플로 870 · 에이전트 1,122)를 대조했고, 모두 코드가 만든 값이었습니다.</p></div>
-        <div><h3>근거가 없으면 답하지 않기</h3><p>물은 기준을 언급한 리뷰가 5건 미만이면 "리뷰에서 거의 언급되지 않아요"라고 밝히고 판정하지 않습니다. 수집한 30개에 없는 제품이나 범위 밖 질문에는 검색하지 않고 할 수 있는 일을 안내합니다. 질문을 바꿔 다시 찾거나 일반 지식으로 답하던 동작은 2026.11에 뺐습니다.</p></div>
-        <div><h3>물은 기준부터 답하기</h3><p>"뭐가 덜 밀려?"라고 물으면 비교표는 밀림으로 판정합니다. 기준은 사용자가 실제로 한 말에 근거 문구가 있을 때만 받아들이고, LLM이 끼워 맞춘 기준은 코드가 거절합니다.</p></div>
+        <div><h3>시간 → 질문 한 줄로</h3><p>"닥터지 백탁 있어?"라고 물으면 백탁의 칭찬 · 불만 비율과 근거 리뷰를 바로 보여 줍니다.</p></div>
+        <div><h3>평점의 한계 → 내 기준의 숫자</h3><p>보습 · 백탁 등 7개는 미리, 향 · 흡수처럼 그 밖의 기준은 물을 때 리뷰를 판별해 셉니다.</p></div>
+        <div><h3>한쪽만 보임 → 칭찬과 불만을 함께</h3><p>칭찬 % · 불만 %와 양쪽 실제 리뷰 인용을 같이 보여 주고, '칭찬이 많지만 불만도 꽤 있어요' 같은 판정 문장도 비율로 코드가 씁니다.</p></div>
+        <div><h3>비교 → 기준별 판정</h3><p>리뷰 수까지 감안해 기준마다 우세 · 약간 우세 · 비슷을 코드가 정합니다.</p></div>
+</div>      </div>
+    </section>
+
+    <section class="sec" id="c2-pl">
+      <div class="sec-head">
+      <p class="label">기획 <span class="mine">내 담당</span></p>
+      <h2>요구사항부터 화면까지 문서로 먼저 정의했습니다</h2>
       </div>
-      <figure class="stage sand plan">
-      <div class="convo" aria-label="화면 설계안: 대화 시나리오">
-        <div class="u">선크림 추천해줘</div>
-        <div class="node">ask_skin_type_node</div>
-        <div class="b">먼저 피부타입을 알려주시면 더 정확하게 추천드려요</div>
-        <div class="chips"><span>건성</span><span class="on">지성</span><span>복합성</span><span>민감성</span></div>
-        <div class="node">rec_subgraph → generate_answer_node</div>
-        <div class="b"><b>지성 피부에 끈적임 없는 선크림 TOP 3</b>
-          <ol><li>A 선크림 · "끈적임 없음" 언급 비율 · 신뢰도</li><li>B 선크림 · "산뜻한 발림성" 언급 비율 · 신뢰도</li><li>C 선크림 · 다양성 보너스 적용</li></ol></div>
+      <div class="sec-body">
+      <p>2026.11 재설계에 들어가기 전에 무엇을 만들지 문서로 정했습니다. 요구사항 정의서와 화면설계서를 기준으로 구현하고, 구현한 화면을 다시 문서와 대조했습니다.</p>
+      <div class="plthumbs">
+        <a href="https://www.figma.com/design/F42n0GYB9NFWg3K93hKIn8/%EC%A0%9C%EB%AA%A9-%EC%97%86%EC%9D%8C?node-id=22-2" target="_blank" rel="noopener"><span class="ph"><img src="media/sun2-req.png" alt="요구사항 정의서: 기능 요구사항(FR) 15개를 영역 · 범위 · 세부내용으로 정리한 표" loading="lazy"></span><b>요구사항 정의서</b><span class="cap">기능 요구사항 15개를 MVP · 2차 · 검증용으로 나눠 범위를 정했습니다</span></a>
+        <a href="https://www.figma.com/design/F42n0GYB9NFWg3K93hKIn8/%EC%A0%9C%EB%AA%A9-%EC%97%86%EC%9D%8C?node-id=22-2" target="_blank" rel="noopener"><span class="ph"><img src="media/sun2-screen.png" alt="화면설계서: 요약 답변 화면의 와이어프레임과 번호별 설명" loading="lazy"></span><b>화면설계서</b><span class="cap">답변 화면 3장에 번호별 동작 설명을 달고, 실제 구현 화면과 나란히 비교했습니다</span></a>
       </div>
-      <figcaption>화면 설계안 · 기획 단계에서 그린 대화 시나리오입니다. 회색 글씨는 당시 설계한 노드 이름입니다. 지금 구현과 다른 점은 세 가지입니다. 추천은 3개가 아니라 5개입니다. 빠른 응답 칩은 2026.11에 채팅 화면을 만들면서 넣었습니다. C의 다양성 보너스(이미 추천한 제품 감점)는 근거를 대지 못해 뺐고, 대신 "다른 거 추천해줘"라고 하면 앞의 5개를 뺀 다음 5개를 보여 줍니다.</figcaption>
-      </figure>      </div>
+      <a class="plcta" href="https://www.figma.com/design/F42n0GYB9NFWg3K93hKIn8/%EC%A0%9C%EB%AA%A9-%EC%97%86%EC%9D%8C?node-id=22-2" target="_blank" rel="noopener">Figma에서 기획 문서 전체 보기 <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
 
     <section class="sec" id="c2-sc">
       <div class="sec-head">
-      <p class="label">화면 <span>· 실제 시연 화면</span></p>
-      <h2>물어보고, 이어가고, 근거를 붙입니다</h2>
+      <p class="label">화면</p>
+      <h2>물은 기준 요약 → 기준 없는 요약 → 두 제품 비교</h2>
       </div>
       <div class="sec-body">
-      <div class="gallery sun">
-        <figure><a class="shot" href="media/sun-ask-full.jpg" target="_blank" rel="noopener"><img src="media/sun-ask.jpg" alt="‘촉촉한 거 추천해줘’에 피부타입과 피부톤을 되묻는 화면" loading="lazy"></a><b>1 · 되묻기</b><figcaption>"촉촉한 거 추천해줘" → 피부타입부터 물어봅니다</figcaption></figure>
-        <figure><a class="shot" href="media/sun-resumed-full.jpg" target="_blank" rel="noopener"><video src="media/sun-resumed.mp4" poster="media/sun-resumed.jpg" autoplay muted loop playsinline aria-label="되묻기 칸에 ‘건성이고 웜톤이에요’를 넣고 Resume을 누르자 멈춘 곳부터 이어서 건성·웜톤 맞춤 선크림을 추천하는 화면"></video></a><b>2 · 이어서 추천</b><figcaption>"건성이고 웜톤" 답을 받고 멈춘 곳부터 이어갑니다</figcaption></figure>
-        <figure><a class="shot" href="media/sun-recommend-full.jpg" target="_blank" rel="noopener"><video src="media/sun-recommend.mp4" poster="media/sun-recommend.jpg" autoplay muted loop playsinline aria-label="지성·백탁 없는 조건으로 제품마다 백탁없음 언급 수와 긍정률을 맨 위에 보여주는 추천 화면"></video></a><b>3 · 조건 추천</b><figcaption>물은 기준(백탁)의 언급 수 · 긍정률을 제품마다 맨 위에 붙입니다</figcaption></figure>
-        <figure><a class="shot" href="media/sun-compare-full.jpg" target="_blank" rel="noopener"><video src="media/sun-compare.mp4" poster="media/sun-compare.jpg" autoplay muted loop playsinline aria-label="두 선크림을 밀림·보습력·자극·발림성·지속력 기준으로 DB 긍정률을 넣어 비교한 표와 한 줄 결론"></video></a><b>4 · 두 제품 비교</b><figcaption>"뭐가 덜 밀려?" → DB 긍정률로 채운 비교표와 한 줄 결론</figcaption></figure>
+      <div class="gallery sun3">
+        <figure><img src="media/sun2-summary-crop.png" alt="‘닥터지 백탁 어때?’에 백탁 없음 칭찬 65% · 불만 35%와 근거 리뷰를 보여 주는 요약 화면" loading="lazy"><b>1 · 물은 기준 요약</b><figcaption>"닥터지 백탁 어때?" → 칭찬 · 불만 비율과 근거 리뷰</figcaption></figure>
+        <figure><img src="media/sun2-overview-crop.png" alt="기준 없이 ‘닥터지 그린 마일드 어때?’라고 물으면 가장 많이 말한 기준(순함)을 맨 위에 보여 주는 요약 화면" loading="lazy"><b>2 · 기준 없이 물으면 가장 많이 말한 기준부터</b><figcaption>리뷰에서 가장 많이 말한 기준을 맨 위에 둡니다</figcaption></figure>
+        <figure><img src="media/sun2-compare-crop.png" alt="‘닥터지랑 구달 보습이랑 번들거림 비교해줘’에 판정 문장과 기준별 칭찬 % · 우세 표시를 표로 보여 주는 비교 화면" loading="lazy"><b>3 · 두 제품 비교</b><figcaption>기준마다 칭찬 %와 우세 · 약간 우세 · 비슷 판정</figcaption></figure>
+      </div>      </div>
+    </section>
+
+    <section class="sec" id="c2-ds">
+      <div class="sec-head">
+      <p class="label">내 설계 <span class="mine">직접 구현</span></p>
+      <h2>끝 · 안내 문구 · 숫자 · 판정은 코드가 정합니다</h2>
       </div>
-      <p class="note">LangGraph Studio에서 실제로 실행한 화면입니다(2026.11 재녹화). 질문은 자동 타이핑으로 입력했고, 답변을 기다리는 구간은 빠르게 재생합니다. 누르면 전체 화면을 원본 크기로 볼 수 있습니다.</p>      </div>
+      <div class="sec-body">
+      <p>LLM이 숫자를 지어내지 않게 하려고, 대화를 어디서 끝낼지, 어떤 안내 문구를 쓸지, 숫자와 판정을 무엇으로 할지는 코드가 정하게 했습니다. AI는 어떤 도구를 부를지 고르고, 질문에서 물은 기준을 뽑고, 리뷰를 긍정 · 부정으로 판별합니다. AI가 쓰는 글은 '이런 분께' 한 줄과 마무리 글뿐이고, 화면에 'AI 작성' 표시가 붙습니다.</p>      <div class="plthumbs">
+        <a href="https://www.figma.com/design/F42n0GYB9NFWg3K93hKIn8/%EC%A0%9C%EB%AA%A9-%EC%97%86%EC%9D%8C?node-id=28-2" target="_blank" rel="noopener"><span class="ph"><img src="media/sun2-01a.svg" alt="에이전트 흐름" loading="lazy"></span><b>에이전트 흐름</b><span class="cap">AI는 도구와 물은 말의 평가 항목을 고르고, 되묻기 · 숫자 · 판정은 코드가 정합니다</span></a>
+        <a href="https://www.figma.com/design/F42n0GYB9NFWg3K93hKIn8/%EC%A0%9C%EB%AA%A9-%EC%97%86%EC%9D%8C?node-id=28-2" target="_blank" rel="noopener"><span class="ph"><img src="media/sun2-01b.svg" alt="평가 항목과 숫자" loading="lazy"></span><b>평가 항목과 숫자</b><span class="cap">미리 집계한 7개와 물을 때 판별하는 항목이 숫자가 되는 길</span></a>
+        <a href="https://www.figma.com/design/F42n0GYB9NFWg3K93hKIn8/%EC%A0%9C%EB%AA%A9-%EC%97%86%EC%9D%8C?node-id=28-2" target="_blank" rel="noopener"><span class="ph"><img src="media/sun2-02.svg" alt="질문 분류" loading="lazy"></span><b>질문 분류</b><span class="cap">입력 검사 → 도구 고르기 → 도구 실행 · 검사, 단계마다 빠지는 경우</span></a>
+        <a href="https://www.figma.com/design/F42n0GYB9NFWg3K93hKIn8/%EC%A0%9C%EB%AA%A9-%EC%97%86%EC%9D%8C?node-id=28-2" target="_blank" rel="noopener"><span class="ph"><img src="media/sun2-03.svg" alt="상황별 동작" loading="lazy"></span><b>상황별 동작</b><span class="cap">질문마다 어디서 끝나고 무엇이라 답하는지, 실제 대화로</span></a>
+      </div>
+      <a class="plcta" href="https://www.figma.com/design/F42n0GYB9NFWg3K93hKIn8/%EC%A0%9C%EB%AA%A9-%EC%97%86%EC%9D%8C?node-id=28-2" target="_blank" rel="noopener">Figma에서 로직 설계 전체 보기 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="flowtail">
+      <div class="cards">
+        <div><h3>미리 집계한 기준 7개</h3><p>보습 · 발림성 · 순함 · 산뜻함 · 백탁 없음 · 화장 궁합 · 번들거림 없음은 30개 제품 모두 미리 판별해 저장했습니다.</p></div>
+        <div><h3>그 밖 기준 판별 결과 4,550건</h3><p>향 · 흡수처럼 7개 밖 기준은 물을 때 그 단어가 든 리뷰를 AI가 판별하고 저장해, 같은 리뷰를 다시 묻지 않습니다.</p></div>
+        <div><h3>AI가 만든 기준 8개</h3><p>처음 보는 기준은 AI가 검색 단어를 만들고, 주제어가 리뷰에 3건 이상 · 전체 10% 이하일 때만 코드가 받아들입니다.</p></div>
+        <div><h3>줄 세우기 질문 → 추천 안 함 안내</h3><p>"지성한테 뭐가 좋아?" 같은 질문에는 도구를 부르지 않고, 코드가 정한 문구로 요약 · 비교를 안내합니다.</p></div>
+      </div>
+      <p class="sub-t" style="margin:28px 0 10px;font-weight:700">설계하며 내린 결정 3가지</p>
+      <div class="cards">
+        <div><h3>추천을 만들었지만 뺐습니다</h3><p>기준 조합 37가지 모두 같은 제품이 1위라 1등을 가릴 수 없었습니다.</p></div>
+        <div><h3>비교 승자는 코드가 정합니다</h3><p>AI가 보습 94% 제품을 71% 제품에 진 것으로 판정해 코드로 바꿨습니다.</p></div>
+        <div><h3>AI 총평을 뺐습니다</h3><p>프롬프트를 네 번 고쳐도 불만이 35~47%인 백탁을 '거의 없고 · 없이'라고 써서, 미리 정한 멈춤 규칙대로 뺐습니다.</p></div>
+      </div>
+      </div>
     </section>
 
     <section class="sec" id="c2-dt">
       <div class="sec-head">
       <p class="label">데이터</p>
-      <h2>리뷰를 8개 기준으로 나눠 체감 비율로 집계</h2>
+      <h2>리뷰를 기준별로 판별해 세고, 계산은 코드가 합니다</h2>
       </div>
       <div class="sec-body">
-      <p>키워드 매칭은 "끈적이지 않아요"를 "끈적임"으로 잘못 분류할 수 있습니다. 그래서 LLM으로 리뷰마다 8개 기준(산뜻함 · 끈적임 · 보습 · 자극 · 백탁 · 밀림 · 지속력 · 눈시림)을 긍정 · 부정 · 언급 없음으로 분류했습니다.</p>
+      <p>리뷰 1,000건 이상인 선크림 30개를 골라, 피부타입별로 균등하게 샘플링했습니다. 제품당 최대 250건을 모으고 중복을 빼니 5,999건이 남았습니다. 키워드만 세면 "끈적이지 않아요"를 불만으로 잘못 셀 수 있어, 리뷰마다 AI가 기준별로 긍정 · 부정 · 해당 없음을 판별해 저장했습니다.</p>
+      </div>
+      <figure class="flowfig">
+        <img src="media/sun2-db.svg" alt="DB 구성. PostgreSQL과 pgvector에 답에 쓰는 테이블 6개를 두고 goods_no · review_id로 연결한다. 피부타입 · 피부톤 코드와 미리 집계한 7개 기준 컬럼의 뜻, 닥터지 그린 마일드 업 선의 실제 예시 행을 함께 보여 준다." loading="lazy">
+        <figcaption>DB 구성 · 답에 쓰는 테이블 6개</figcaption>
+      </figure>
+      <div class="flowtail">
       <div class="cards">
         <div><h3>1 · 수집</h3><p>제품 30개 × 최대 250건. 피부타입 5종 × 40건 + 전체 50건을 유용순으로 수집하고 중복을 제거했습니다.</p></div>
-        <div><h3>2 · 분류</h3><p>8개 기준별 긍정 · 부정 · 없음. 분모는 전체 리뷰가 아니라 그 기준을 언급한 리뷰 수입니다.</p></div>
-        <div><h3>3 · 활용</h3><p>질문마다 리뷰를 LLM에 읽히지 않도록 분류 결과를 DB 컬럼으로 저장했습니다. 언급이 5건 미만인 기준은 긍정률 대신 "언급 부족"으로 표시합니다.</p></div>
-      </div>      </div>
+        <div><h3>2 · 긍정률</h3><p>긍정률 = 긍정 ÷ (긍정 + 부정). 그 기준을 말한 리뷰가 5건 미만이면 숫자를 내지 않습니다.</p></div>
+        <div><h3>3 · 비교 판정</h3><p>30개 평균 쪽으로 보정한 긍정률 차이가 표준오차의 2배 이상이면 우세, 1~2배면 약간 우세, 1배 미만이면 비슷입니다.</p></div>
+      </div>
+      <p class="note">숫자 · 판정은 항상 전체 사용자 기준입니다. 피부타입 · 피부톤은 먼저 보여 줄 근거 리뷰를 고르는 데만 씁니다.</p>
+      </div>
     </section>
 
-    <section class="sec" id="c2-rk">
+    <section class="sec" id="c2-rs">
       <div class="sec-head">
-      <p class="label">추천 로직</p>
-      <h2>순위는 숫자로 정하고, LLM은 설명만 합니다</h2>
+      <p class="label">결과</p>
+      <h2>회귀 24문항 모두 통과, 근거 인용 88%가 정확</h2>
       </div>
       <div class="sec-body">
-      <p>같은 질문에 다른 순위가 나오면 왜 그 제품인지 설명할 수 없습니다. 그래서 순위 계산과 "리뷰가 충분한가" 판정에는 LLM을 쓰지 않았습니다. 예: "지성인데 백탁 없는 거 추천해줘"</p>
-      <div class="flow">
-        <div><span class="step">1 · 긍정률</span><h3>기준별 긍정률</h3><p>제품마다 "백탁을 언급한 리뷰 중 긍정 비율"을 꺼냅니다.</p></div>
-        <div><span class="step">2 · 적은 언급 보정</span><h3>2건 중 2건 = 100%?</h3><p>언급이 적을수록 전체 평균 쪽으로 끌어당겨, 우연히 높은 비율이 1위가 되지 않게 합니다.</p></div>
-        <div><span class="step">3 · 가중치</span><h3>사용자 조건 85%</h3><p>말한 조건(백탁)에 85%, 나머지 15%는 전체 사용자 리뷰에서 각 기준이 언급된 비율대로 나눠 점수를 냅니다. 피부타입별 비율은 서로 거의 같아 순위를 바꾸지 못해서, 전체 기준 하나로 정리했습니다.</p></div>
-        <div><span class="step">4 · 상위 5개</span><h3>근거 없는 보정은 뺌</h3><p>점수 순으로 5개를 고릅니다. 평점 · 리뷰 수는 점수가 거의 같을 때 순서를 정하는 데만 씁니다. 피부타입 +0.05, 피부톤 리뷰 수 40% 반영은 근거를 대지 못해 2026.11에 뺐습니다.</p></div>
-        <div><span class="step">5 · 근거 리뷰</span><h3>피부타입은 여기에</h3><p>뽑힌 5개 제품마다 지성 사용자가 쓴 백탁 리뷰를 긍정 2개 · 부정 1개씩 가져옵니다. 피부타입은 순위가 아니라 보여 주는 리뷰를 고르는 데 씁니다.</p></div>
-        <div><span class="step">6 · 답변</span><h3>LLM은 여기서만</h3><p>LLM이 리뷰를 읽고 제품별 설명을 쓰고, 순위와 수치는 코드가 DB 값으로 조립합니다.</p></div>
-      </div>      </div>
-    </section>
-
-    <section class="sec" id="c2-ts">
-      <div class="sec-head">
-      <p class="label">문제 해결</p>
-      <h2>무엇을 물어도 같은 제품이 1위였습니다</h2>
-      </div>
-      <div class="sec-body">
-      <p>지성 + 백탁 없음, 건성 + 보습, 민감성 + 순함. 조건을 바꿔도 1위는 항상 같은 제품이었습니다. 그런데 평가 점수는 100%였습니다.</p>
-      <div class="split">
-        <div><h3>원인 1 · 점수 식 (2026.03)</h3><p>점수에 "언급 수 ÷ 리뷰 수"를 곱하고 있었습니다. 그 제품은 리뷰 한 건에 기준을 평균 4.75개 언급했고(다른 제품 중앙값 약 2.5개), 리뷰가 길다는 이유만으로 모든 점수가 2배 가까이 부풀었습니다.</p></div>
-        <div class="good"><h3>해결 1</h3><p>언급 수는 점수에 곱하지 않고 "믿을 만한가"를 판단하는 데만 썼습니다. 기준별로 점수 범위를 맞추고, 사용자가 말한 조건의 비중을 60%에서 85%로 올렸습니다. 같은 함수에서 버그 3개도 함께 고쳤습니다.</p></div>
-      </div>
-      <p style="margin-block:22px">이때는 1위 제품이 1개에서 5개로 늘어 해결된 줄 알았습니다. 2026.11에 로직을 처음부터 다시 검토하다가, 집계 테이블에서 그 제품의 8개 값이 리뷰를 센 값과 다른 것을 발견했습니다. 3월에 손으로 고쳐 넣은 값이었고, "1개 → 5개"는 이 값에 기대고 있었습니다.</p>
-      <div class="split">
-        <div><h3>원인 2 · 데이터 (2026.11)</h3><p>값을 리뷰 집계로 되돌리자 1위는 다시 한 제품이 됐습니다. 기준 조합 37가지 모두에서 그랬습니다. 식이 아니라 데이터가 그렇게 생겼습니다. 그 제품은 8개 기준 모두에서 점수가 가장 높고, 수집된 리뷰가 최근 4개월치뿐입니다.</p></div>
-        <div class="good"><h3>해결 2</h3><p>숫자를 고치지 않고 규칙으로 알립니다. 수집된 리뷰가 6개월 미만인 제품에는 "최근 4개월 리뷰만 있어요" 표시를 붙입니다. 2~5위는 기준에 따라 바뀌고(기준 하나짜리 질문 8개에서 서로 다른 제품 13개), "다른 거 추천해줘"라고 하면 다음 5개를 보여 줍니다.</p></div>
-      </div>
       <div class="results">
-        <div><b>37 / 37</b><span>값을 되돌린 뒤, 기준 조합 37가지에서 같은 제품이 1위인 횟수. 숨기지 않고 한계로 적습니다</span></div>
-        <div><b>0 / 480</b><span>집계 테이블과 리뷰를 다시 센 값이 다른 칸 수. 검사 스크립트로 대조합니다</span></div>
-        <div><b>12 / 15</b><span>정답 라벨에 그 제품이 들어 있는 문항 수. 그래서 Hit@3 86.7%는 정확도가 아니라 회귀 지표로만 씁니다</span></div>
+        <div><b>24 / 24</b><span>회귀 문항 통과 (실행 방식 두 가지 모두)</span></div>
+        <div><b>88 / 100</b><span>근거로 보여 준 리뷰 인용이 맞는 제품 · 기준 · 방향</span></div>
+        <div><b>17~18 / 30</b><span>처음 보는 말투에서 물은 기준을 맞게 뽑은 수 (다음 개선 과제)</span></div>
       </div>
-      <p class="note">배운 점 · 정답 라벨을 시스템 결과를 보면서 만들면, 평가가 시스템을 검증하지 못합니다. 집계값을 손으로 고치면 문제가 사라진 것처럼 보일 뿐입니다. 2026.11에 평가셋도 다시 점검해, 정답 제품을 입력으로 그대로 넣어 무조건 맞던 비교·필터 5문항을 제품명 인식 문항(5/5)으로 바꾸고 순위 지표에서 뺐습니다. 남은 과제는 리뷰 수집 기간을 넓히는 것과, 라벨을 시스템 결과와 독립적으로 다시 만드는 것입니다.</p>      </div>
-    </section>
-
-    <section class="sec" id="c2-ts2">
-      <div class="sec-head">
-      <p class="label">문제 해결 <span>· 2026.11 재점검</span></p>
-      <h2>비교 판정이 우리 데이터와 반대였습니다</h2>
-      </div>
-      <div class="sec-body">
-      <p>포트폴리오 문구를 코드와 하나씩 대조하다가, 시연 화면의 비교표에서 보습 긍정률 94% 제품이 71% 제품에게 "보습력 패배"로 나온 것을 발견했습니다.</p>
-      <div class="split">
-        <div><h3>원인</h3><p>승자를 LLM이 정하고 있었습니다. 기준마다 좋다는 리뷰 2개, 나쁘다는 리뷰 2개만 뽑아 보여줬기 때문에, 실제로는 94%가 만족한 제품도 LLM 눈에는 "반반"으로 보였습니다.</p></div>
-        <div class="good"><h3>해결</h3><p>승자는 DB 긍정률로 코드가 정합니다. 처음에는 "5%p 이상 차이 나면 승"으로 했는데, 언급 5건 100%가 72건 94%를 이기는 문제가 있었습니다. 그래서 언급 수를 반영해 차이가 뚜렷한지 계산하고, 우세 · 약간 우세 · 비슷 3단계로 판정합니다(언급 5건 미만은 판정하지 않음). "숫자를 그대로 옮기라"는 프롬프트 지시는 실제 실행에서 지켜지지 않아, 비교표도 코드가 직접 그립니다.</p></div>
-      </div>
-      <div class="results">
-        <div><b>패배 → 승리</b><span>보습 긍정률 94% 제품의 보습력 판정 (상대 제품 71%)</span></div>
-        <div><b>LLM → 코드</b><span>비교 승자와 표 숫자를 정하는 주체 (DB에 있는 8개 기준)</span></div>
-        <div><b>47 · 31 · 22%</b><span>제품 435쌍 × 8개 기준의 판정 비율: 비슷 · 약간 우세 · 우세. 절반은 "비슷"이라고 답합니다</span></div>
-      </div>
-      <p class="note">배운 점 · 프롬프트의 "지시"는 지켜진다는 보장이 없습니다. 틀리면 안 되는 숫자와 판정은 코드가 정하고, LLM에게는 설명만 맡깁니다.</p>      </div>
-    </section>
-
-    <section class="sec" id="c2-pl">
-      <div class="sec-head">
-      <p class="label">예외 정책 <span>· 실제 동작 기준</span></p>
-      <h2>모르면 묻고, 근거가 없으면 없다고 말합니다</h2>
-      </div>
-      <div class="sec-body">
-      <div class="tbl"><table>
-        <thead><tr><th scope="col">상황</th><th scope="col">사용자에게 보이는 메시지</th><th scope="col">시스템 동작</th><th scope="col">상태</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">추천인데 피부타입 없음</th><td>"피부타입을 알려주세요 (예: 지성, 건성, 복합성). 피부톤도 알면 같이 적어 주세요. 모르면 '모름'이라고 해도 괜찮아요."</td><td>그래프를 멈추고(interrupt) 한 번만 물음. 답을 받으면 원래 질문으로 이어서 추천. 원하는 기준도 없으면 같은 질문에 함께 물음. "모름"이면 전체 사용자 기준으로 답하고 밝힘</td><td>구현</td></tr>
-          <tr><th scope="row">비교 제품이 1개뿐</th><td>"OO와 비교할 제품을 알려주세요."</td><td>한 번만 물음. 그래도 없으면 그 제품 요약으로 답하고 그렇게 밝힘</td><td>구현</td></tr>
-          <tr><th scope="row">제품 이름이 여러 개에 걸림</th><td>"달바는 핑크 톤업 / 그린 톤업 / 퍼플 톤업 중 어떤 건가요?"</td><td>후보를 버튼으로 보여 주고 한 번만 물음</td><td>구현</td></tr>
-          <tr><th scope="row">수집한 30개에 없는 제품</th><td>"OO은 수집한 올리브영 선크림 30개 제품에 없어요."</td><td>검색하지 않고 안내</td><td>구현</td></tr>
-          <tr><th scope="row">물은 기준의 언급이 5건 미만</th><td>"리뷰에서 거의 언급되지 않아요"</td><td>긍정률을 보여 주지 않고 판정하지 않음</td><td>구현</td></tr>
-          <tr><th scope="row">범위 밖 질문</th><td>"저는 올리브영 선크림 30개의 리뷰를 바탕으로 추천 · 제품 평가 요약 · 비교만 도와드려요."</td><td>검색 0회. 예시 질문 버튼 3개를 함께 보여 줌</td><td>구현</td></tr>
-          <tr><th scope="row">시스템 오류</th><td>"잠시 후 다시 시도해주세요" + 재시도 버튼</td><td>기술 용어 노출 금지 · 직전 입력 보존</td><td>설계만 · 화면 미구현</td></tr>
-        </tbody>
-      </table></div>
+      <p class="note">회귀는 통과 기준을 먼저 정해 두고 한 번만 실행했고, 인용은 제가 직접 판정했습니다(1인).</p>
+      <p class="note" style="margin-top:24px;font-size:16px;color:var(--body)"><b>배운 것.</b> AI 글이 숫자와 어긋날 때 프롬프트를 계속 고치기보다, 멈출 기준을 미리 정해 두고 AI의 역할을 줄이는 것이 신뢰를 지키는 방법이라는 걸 배웠습니다.</p>
       <div class="stack"><span>LangGraph</span><span>PostgreSQL</span><span>pgvector</span><span>GPT-4o-mini</span><span>ko-sroberta</span></div>      </div>
     </section>
-    <section class="glance glance-end" aria-label="정리" style="--n:8">
+    <section class="glance glance-end" id="c2-sm" aria-label="정리" style="--n:5">
       <p class="glance-t">정리</p>
       <ol>
-        <li><button type="button" data-jump="c2-pb"><span class="n">01 문제</span><b>리뷰가 수만 건이라 평점만으로는 내 피부 기준을 알 수 없습니다</b></button></li>
-        <li><button type="button" data-jump="c2-ft"><span class="n">02 주요</span><b>정보가 부족하면 먼저 묻고, 수치는 지어내지 않습니다</b></button></li>
-        <li><button type="button" data-jump="c2-sc"><span class="n">03 화면</span><b>되묻기 → 이어서 추천 → 비교까지 실제로 돌려본 화면</b></button></li>
-        <li><button type="button" data-jump="c2-dt"><span class="n">04 데이터</span><b>리뷰 약 6,000건을 8개 기준으로 나눠 체감 비율로 집계했습니다</b></button></li>
-        <li><button type="button" data-jump="c2-rk"><span class="n">05 로직</span><b>순위는 숫자로 정하고, LLM은 설명만 합니다</b></button></li>
-        <li><button type="button" data-jump="c2-ts"><span class="n">06 해결</span><b>1위 쏠림의 원인이 데이터임을 확인하고, 손으로 고친 값을 되돌렸습니다</b></button></li>
-        <li><button type="button" data-jump="c2-ts2"><span class="n">07 재점검</span><b>비교 승자를 LLM 대신 DB 긍정률로 정하게 바꿨습니다</b></button></li>
-        <li><button type="button" data-jump="c2-pl"><span class="n">08 예외</span><b>모르면 한 번만 묻고, 근거가 없으면 판정하지 않습니다</b></button></li>
+        <li><button type="button" data-jump="c2-pb"><span class="n">01 문제</span><b>리뷰가 수만 건이라 내가 궁금한 기준의 답을 찾기 어렵습니다</b></button></li>
+        <li><button type="button" data-jump="c2-dc"><span class="n">02 판단</span><b>리뷰 탭 · 범용 AI로는 기준별 숫자와 근거를 함께 얻기 어렵습니다</b></button></li>
+        <li><button type="button" data-jump="c2-ft"><span class="n">03 해결</span><b>네 가지 문제를 질문 한 줄 · 기준 숫자 · 칭찬과 불만 · 기준별 판정으로</b></button></li>
+        <li><button type="button" data-jump="c2-pl"><span class="n">04 기획</span><b>요구사항 정의서와 화면설계서로 먼저 정의했습니다</b></button></li>
+        <li><button type="button" data-jump="c2-sc"><span class="n">05 화면</span><b>물은 기준 요약 · 기준 없는 요약 · 두 제품 비교</b></button></li>
+        <li><button type="button" data-jump="c2-ds"><span class="n">06 설계</span><b>AI는 도구 고르기와 판별만, 추천과 AI 총평은 근거를 보고 뺐습니다</b></button></li>
+        <li><button type="button" data-jump="c2-dt"><span class="n">07 데이터</span><b>리뷰 5,999건을 기준별로 판별해 긍정률을 셉니다</b></button></li>
+        <li><button type="button" data-jump="c2-rs"><span class="n">08 결과</span><b>회귀 24문항 모두 통과, 근거 인용 88%가 정확</b></button></li>
       </ol>
     </section>
   </div>
