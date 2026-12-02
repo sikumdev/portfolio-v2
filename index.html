@@ -613,6 +613,28 @@ footer.site { background:#f9fafb; border:0; border-radius:28px; padding:40px; ma
 @media (max-width: 600px) { .tzt-in { width: 86%; font-size: 12px; gap: 8px; } .tzt .tc { padding: 10px 12px; } }
 #v-home .thumb { background:#f2f4f6 !important; }
 #v-home .shot { border-color:#e5e8eb !important; }
+
+/* 홈: 하고 싶은 일 카드 3장 (회색 → 마우스 올리면 파랑) */
+.fx3 { margin: 64px 0 96px; }
+.fx3 .fx3-t { font-size:26px; font-weight:700; letter-spacing:-.8px; margin:0 0 18px; }
+.fx3-g { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.fx3-c { --c-ink:#191f28; --c-sub:#4e5968; --c-n:var(--accent); --c-lk:#fff; --c-lki:#191f28; --c-lkb:#e5e8eb; --c-ar:#8b95a1;
+  position:relative; overflow:hidden; isolation:isolate; border-radius:24px; padding:28px 26px; background:#f2f4f6; color:var(--c-ink);
+  display:flex; flex-direction:column; gap:12px; min-height:250px; transition: transform .25s, box-shadow .35s; }
+.fx3-c::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(160deg,#5aa2ff,#3182f6 50%,#1b64da); opacity:0; transition:opacity .35s; }
+.fx3-c:hover { --c-ink:#fff; --c-sub:rgba(255,255,255,.85); --c-n:rgba(255,255,255,.75); --c-lk:rgba(255,255,255,.2); --c-lki:#fff; --c-lkb:transparent; --c-ar:rgba(255,255,255,.85);
+  transform:translateY(-4px); box-shadow:0 18px 36px -16px rgba(49,130,246,.6); }
+.fx3-c:hover::before { opacity:1; }
+.fx3-c .n { font-size:14px; font-weight:700; color:var(--c-n); transition:color .35s; }
+.fx3-c b { font-size:21px; letter-spacing:-.6px; line-height:1.35; transition:color .35s; }
+.fx3-c .fl { font-size:14.5px; color:var(--c-sub); transition:color .35s; }
+.fx3-c .fl i { font-style:normal; margin:0 4px; opacity:.5; }
+.fx3-c .lk { margin-top:auto; display:flex; gap:6px; flex-wrap:wrap; }
+.fx3-c .lk a { display:inline-flex; align-items:center; gap:2px; white-space:nowrap; font-size:13.5px; font-weight:600; text-decoration:none; color:var(--c-lki); background:var(--c-lk); border:1px solid var(--c-lkb); padding:7px 10px; border-radius:12px; transition: background .35s, color .35s, border-color .35s, box-shadow .2s; }
+.fx3-c .lk a::after { content:"›"; margin-left:2px; font-size:17px; line-height:1; color:var(--c-ar); transition: transform .2s, color .2s; }
+.fx3-c .lk a:hover { background:#fff; color:#1b64da; border-color:#fff; box-shadow:0 6px 14px -6px rgba(0,29,58,.35); }
+.fx3-c .lk a:hover::after { color:#1b64da; transform:translateX(3px); }
+@media (max-width:860px) { .fx3-g { grid-template-columns:minmax(0,1fr); } .fx3-c { min-height:0; } }
 </style>
 </head>
 <body>
@@ -658,6 +680,14 @@ footer.site { background:#f9fafb; border:0; border-radius:28px; padding:40px; ma
         </div>
         <a class="r-link" href="dashboard.html">문의 분석 대시보드 ↗</a>
       </div>
+    </div>
+  </section>
+  <section class="fx3 rv" id="focus" aria-label="하고 싶은 일">
+    <h2 class="fx3-t">하고 싶은 일, 먼저 만들어 봤어요</h2>
+    <div class="fx3-g">
+      <div class="fx3-c"><span class="n">01</span><b>전사 AI 도입 · AI 챗봇</b><div class="fl">사내 문서<i>→</i>근거 찾기<i>→</i>출처와 함께 답</div><div class="lk"><a href="#chatbot">가전제품 문의 챗봇</a><a href="#sunscreen">선크림 리뷰 챗봇</a></div></div>
+      <div class="fx3-c"><span class="n">02</span><b>업무 자동화 · 에이전트</b><div class="fl">반복 업무<i>→</i>규칙·에이전트<i>→</i>자동화</div><div class="lk"><a href="#weather">캘린더 에이전트</a></div></div>
+      <div class="fx3-c"><span class="n">03</span><b>데이터 수집 · 보고 자동화</b><div class="fl">수집<i>→</i>요약<i>→</i>보고</div><div class="lk"><a href="#sqlagent">SQL 리포트</a><a href="#news">뉴스 리포트</a></div></div>
     </div>
   </section>
   <div class="sw-head rv" id="projects">
